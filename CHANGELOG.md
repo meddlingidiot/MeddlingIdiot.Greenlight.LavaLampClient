@@ -29,3 +29,12 @@ All notable changes to this project are documented here.
   straight back to `lavalamp.json`.
 - "Start with Windows" in the tray menu, registering the stable shim beside the install rather
   than the versioned copy an update would move.
+- "Fades when the mouse is over it" in the tray menu: the lamp eases almost to nothing while the
+  pointer is on it and back when it leaves, the same fade as the cars and SystemStrip. Off by
+  default, and never in edit mode.
+
+### Changed
+
+- .NET 11, Avalonia 12.2, Greenlight SDK 1.2.3 and MeddlingIdiot.Velopack 1.2.3.
+- The tray icon is registered with the application, without which Avalonia 12.2 shows no icon at
+  all - and a click-through lamp with no tray icon cannot be put away.

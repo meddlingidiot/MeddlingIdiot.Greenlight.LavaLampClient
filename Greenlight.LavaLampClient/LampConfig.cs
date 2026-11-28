@@ -85,6 +85,14 @@ public sealed class LampConfig
     public double Opacity { get; set; } = 1.0;
 
     /// <summary>
+    /// Fade almost to nothing while the mouse is over the lamp, to get at whatever is on the
+    /// desktop behind it. Off by default, as in the cars and SystemStrip: a lamp that vanishes
+    /// every time the pointer passes reads as a lamp that keeps going out, and going out already
+    /// means Greenlight has gone away. Clicks go through the lamp either way.
+    /// </summary>
+    public bool FadeUnderMouse { get; set; }
+
+    /// <summary>
     /// How far the glow reaches, as a multiple of the ordinary reach. Low is a sticker of a lamp;
     /// high is a lamp lighting up the wallpaper around it.
     /// </summary>
@@ -206,5 +214,6 @@ public sealed class LampConfig
         Liveliness = other.Liveliness;
         ShowPanel = other.ShowPanel;
         ShowWhenOff = other.ShowWhenOff;
+        FadeUnderMouse = other.FadeUnderMouse;
     }
 }

@@ -26,6 +26,7 @@ public sealed class LampWindow : Window
     private readonly LavaCanvas _canvas;
     private readonly DispatcherTimer _frames;
     private readonly Stopwatch _clock = Stopwatch.StartNew();
+    private readonly HoverFade _fade = new();
 
     private TimeSpan _lastFrame;
     private TimeSpan _lastHousekeeping;
@@ -141,11 +142,22 @@ public sealed class LampWindow : Window
     /// </remarks>
     public void ApplyConfig()
     {
-        _canvas.Opacity = _config.Opacity;
+        ApplyOpacity();
         Scene.ShowWhenOff = _config.ShowWhenOff;
         Scene.Liveliness = _config.Liveliness;
         LayOutDesktop();
     }
+
+    /// <summary>"How solid" from the tray, times however far the hover fade has got.</summary>
+    private void ApplyOpacity() => _canvas.Opacity = _config.Opacity * _fade.Value;
+
+    /// <summary>
+    /// Whether the mouse is on the lamp itself. The window covers the whole desktop, so being
+    /// over the window means nothing; it is the lamp's own box that has to be in the way.
+    /// </summary>
+    private bool MouseOverLamp() =>
+        DesktopArea.Cursor() is { } cursor
+        && Scene.Measure().Box.Contains(_area.ToScene(cursor.X, cursor.Y, RenderScaling));
 
     /// <summary>
     /// Put the window over the desktop and tell the scene how big it is. Re-run when the screen
@@ -337,6 +349,13 @@ public sealed class LampWindow : Window
 
             if (DesktopArea.Find(_config.Area) != _area) LayOutDesktop();
         }
+
+        // Every frame rather than on a timer of its own, as the cars have: the lamp is already
+        // redrawing sixty times a second, and one GetCursorPos is nothing beside that. Never in
+        // edit mode, where the mouse is over the lamp precisely because it is being placed, and
+        // switching the option off mid-fade brings the lamp straight back.
+        var fading = _config.FadeUnderMouse && !IsEditing;
+        if (_fade.Advance(fading, fading && MouseOverLamp(), elapsed)) ApplyOpacity();
 
         Scene.Advance(elapsed);
         _canvas.InvalidateVisual();

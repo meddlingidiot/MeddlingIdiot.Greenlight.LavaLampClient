@@ -57,6 +57,9 @@ Everything else lives on the mascot in the notification area:
 - **Move and resize it…** — the mode above.
 - **How big**, **How much glow**, **How solid** — the ordinary sizes, and how much light the
   bottle throws onto the wallpaper.
+- **Fades when the mouse is over it** — the lamp all but disappears while the pointer is on it, so
+  you can see what is on the desktop behind it. Off to begin with; clicks go through either way,
+  and it never fades while you are moving it.
 - **How lively** — how fast the wax runs. The only setting here that means nothing at all about
   the build: the pace that reads as calm to one person reads as stalled to the next.
 - **Where it may stand** — the work area, or the whole screen including the taskbar.
